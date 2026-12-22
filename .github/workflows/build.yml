@@ -32,7 +32,7 @@ jobs:
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           set -o pipefail
-          gradle --no-daemon testReleaseUnitTest lintRelease bundleRelease assembleRelease 2>&1 | tee build.log
+          gradle --no-daemon testDebugUnitTest lintRelease bundleRelease assembleRelease 2>&1 | tee build.log
       - name: Publish
         if: always()
         env:

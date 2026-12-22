@@ -1,0 +1,67 @@
+"""Opens the built app on an emulator in each language, as a person would, and photographs its screens: screens.py <out dir> <lang...>
+Every tap is found by the words on the screen, so a screen that does not open stops the run."""
+import json, os, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+OUT, LANGS = sys.argv[1], sys.argv[2:]
+HERE = os.path.dirname(os.path.abspath(__file__))
+APP = "cc.llcformation.app"
+def adb(*a, raw=False):
+    r = subprocess.run(["adb", *a], capture_output=True, timeout=90)
+    return r.stdout if raw else r.stdout.decode(errors="replace")
+def sh(cmd): return adb("shell", cmd)
+def nodes():
+    for _ in range(5):
+        sh("uiautomator dump /sdcard/ui.xml")
+        raw = adb("exec-out", "cat", "/sdcard/ui.xml", raw=True).decode(errors="replace")
+        try: return list(ET.fromstring(raw).iter("node"))
+        except ET.ParseError: time.sleep(1)
+    raise SystemExit("the screen could not be read")
+def box(n): return list(map(int, re.findall(r"\d+", n.get("bounds"))))
+def find(words, last=False):
+    hits = [n for n in nodes() if words in (n.get("text"), n.get("content-desc"))] or [n for n in nodes() if words in (n.get("text") or "") or words in (n.get("content-desc") or "")]
+    return hits[-1 if last else 0] if hits else None
+def wait(words, last=False, seconds=25):
+    end = time.time() + seconds
+    while time.time() < end:
+        n = find(words, last)
+        if n is not None: return n
+        time.sleep(0.6)
+    shot("missing")
+    raise SystemExit(f"{lang}: '{words}' is not on the screen: " + " | ".join(filter(None, (n.get("text") for n in nodes())))[:900])
+def tap(words, last=False):
+    x0, y0, x1, y1 = box(wait(words, last)); sh(f"input tap {(x0+x1)//2} {(y0+y1)//2}"); time.sleep(1.2)
+def scroll_to(words, tries=12):
+    for _ in range(tries):
+        n = find(words)
+        if n is not None and box(n)[1] < H * 0.8: return n
+        sh(f"input swipe {W//2} {int(H*.72)} {W//2} {int(H*.42)} 500"); time.sleep(0.7)
+    raise SystemExit(f"{lang}: could not scroll to '{words}'")
+def raise_to_top(words):
+    n = scroll_to(words); y = box(n)[1]; top = int(H * 0.13)
+    if y > top + 40: sh(f"input swipe {W//2} {y} {W//2} {top} 1600"); time.sleep(1)
+def shot(name):
+    os.makedirs(f"{OUT}/{lang}", exist_ok=True); open(f"{OUT}/{lang}/{name}.png", "wb").write(adb("exec-out", "screencap", "-p", raw=True))
+W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+sh("settings put global sysui_demo_allowed 1")
+for c in ("enter", "clock -e hhmm 0900", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e mobile hide", "notifications -e visible false"):
+    sh("am broadcast -a com.android.systemui.demo -e command " + c)
+for lang in LANGS:
+    words = json.load(open(f"{HERE}/i18n/{lang}.json"))["strings"]
+    sh(f"pm clear {APP}"); sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
+    sh(f"cmd locale set-app-locales {APP} --locales {lang}")
+    sh(f"am start -W -n {APP}/.MainActivity"); time.sleep(3)
+    wait(words["state_charges"]); shot("1-cost")
+    raise_to_top(words["services_title"]); time.sleep(2); shot("2-services")
+    tap("Zenind"); wait(words["first_year_bill"]); time.sleep(1); shot("3-bill")
+    sh("input keyevent BACK"); time.sleep(1)
+    tap(words["tab_compare"], last=True); wait(words["lowest_first"]); shot("4-compare")
+    tap(words["tab_deadlines"], last=True); tap(words["add_company"])
+    tap(words["company_name"]); sh("input text 'Northlight%sLLC'"); sh("input keyevent BACK"); time.sleep(0.8)
+    tap(words["state"]); tap(words["find_state"]); sh("input text 'Dela'"); time.sleep(0.8); tap("Delaware", last=True)
+    wait("Delaware"); shot("6-editor")
+    tap(words["save"]); wait(words["next_up"]); shot("5-deadlines")
+    tap("Northlight LLC", last=True); wait(words["after_you_form"]); shot("7-company"); sh("input keyevent BACK"); time.sleep(0.6)
+    tap(words["tab_about"], last=True); wait(words["where_from"]); shot("8-about")
+    crash = adb("logcat", "-d", "-b", "crash")
+    if APP in crash: raise SystemExit(lang + " crashed:\n" + crash[-3000:])
+    adb("logcat", "-c", "-b", "crash"); print(lang, "photographed", flush=True)

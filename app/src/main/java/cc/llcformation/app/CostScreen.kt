@@ -165,16 +165,19 @@ private fun Figure(label: String, value: Double?, modifier: Modifier) = Column(m
 @Composable
 private fun OfferRow(model: AppModel, offer: ServiceOffer, onClick: () -> Unit) = Cell(Modifier.semantics(mergeDescendants = true) {}, onClick) {
     ServiceLogo(model, offer, 42.dp)
+    // The name shares its line with the short figure only, so a long "then $159 a year" never squeezes it into breaking mid-word.
     Column(Modifier.weight(1f)) {
-        Text(offer.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (offer.plan != null) Text(offer.plan, style = MaterialTheme.typography.bodySmall, color = quiet, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-    Column(horizontalAlignment = Alignment.End) {
-        Text(
-            if (offer.yearOne == null) stringResource(R.string.see_bill) else dollars(offer.yearOne),
-            style = MaterialTheme.typography.bodyLarge.tabular(), fontWeight = FontWeight.SemiBold,
-        )
-        if (offer.yearly != null) Text(stringResource(R.string.then_yearly, dollars(offer.yearly)), style = MaterialTheme.typography.bodySmall.tabular(), color = quiet)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(offer.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                if (offer.yearOne == null) stringResource(R.string.see_bill) else dollars(offer.yearOne),
+                style = MaterialTheme.typography.bodyLarge.tabular(), fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(offer.plan.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = quiet, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (offer.yearly != null) Text(stringResource(R.string.then_yearly, dollars(offer.yearly)), style = MaterialTheme.typography.bodySmall.tabular(), color = quiet)
+        }
     }
     Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = quiet)
 }

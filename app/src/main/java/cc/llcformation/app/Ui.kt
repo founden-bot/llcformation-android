@@ -126,7 +126,8 @@ fun longDate(iso: String?): String? = iso?.let { runCatching { LocalDate.parse(i
 /** "in 12 days", "tomorrow", "5 days ago", in the phone's own words for each language. */
 @Composable
 fun daysAway(days: Int): String {
-    val words = RelativeDateTimeFormatter.getInstance(locale())
+    // The figures and dates around it are in Western digits in every language, so the days are too.
+    val words = RelativeDateTimeFormatter.getInstance(Locale.Builder().setLocale(locale()).setUnicodeLocaleKeyword("nu", "latn").build())
     return when {
         days == 0 -> words.format(RelativeDateTimeFormatter.Direction.THIS, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
         days == 1 -> words.format(RelativeDateTimeFormatter.Direction.NEXT, RelativeDateTimeFormatter.AbsoluteUnit.DAY)

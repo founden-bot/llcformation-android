@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/id/cara-mendapatkan-ein-tanpa-ssn</string>
-    <string name="path_5472" translatable="false">/id/formulir-5472</string>
+    <string name="path_ein">/id/cara-mendapatkan-ein-tanpa-ssn</string>
+    <string name="path_5472">/id/formulir-5472</string>
     <bool name="english">false</bool>
 </resources>

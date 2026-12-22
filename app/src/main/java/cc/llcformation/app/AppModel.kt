@@ -52,7 +52,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            data.freshOverview()?.takeIf { it.version == overview.version && it.states.size >= 51 }?.let { overview = it }
+            data.freshOverview()?.takeIf { it.version == overview.version && it.usable }?.let { overview = it }
         }
         Reminders.look(app)
     }
@@ -67,7 +67,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     suspend fun loadServices(code: String) {
         if (services[code] == null) data.bundledServices(code)?.let { services[code] = it }
         if (code in refreshed) return
-        data.freshServices(code)?.takeIf { it.offers(Choice(code, Entity.LLC, false)).isNotEmpty() }?.let {
+        data.freshServices(code)?.takeIf { it.usable }?.let {
             services[code] = it
             refreshed += code
         }

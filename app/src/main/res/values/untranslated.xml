@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Not words: the site's own page for each language (values-xx/untranslated.xml holds the others), and whether the app is in English. -->
 <resources>
-    <string name="path_ein" translatable="false">/non-us-founders/ein-without-ssn</string>
-    <string name="path_5472" translatable="false">/non-us-founders/form-5472</string>
+    <string name="path_ein">/non-us-founders/ein-without-ssn</string>
+    <string name="path_5472">/non-us-founders/form-5472</string>
     <bool name="english">true</bool>
 </resources>

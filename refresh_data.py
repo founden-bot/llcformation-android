@@ -13,6 +13,9 @@ slugs = set()
 for code, s in services.items():
     dump(s, os.path.join(assets, "services", code + ".json"))
     slugs |= {o["slug"] for e in ("llc", "corp") for b in ("ssn", "abroad") for o in s[e][b] if o["logo"]}
+for old in os.listdir(os.path.join(assets, "logos")):  # a logo the site no longer shows (a partner may have to approve its use) leaves the app too
+    if old[:-4] not in slugs:
+        os.remove(os.path.join(assets, "logos", old))
 for slug in sorted(slugs):
     im = Image.open(os.path.join(logos, slug + ".png")).convert("RGBA")
     im.thumbnail((168, 168), Image.LANCZOS)

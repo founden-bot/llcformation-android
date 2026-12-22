@@ -40,7 +40,10 @@ data class UsState(val code: String, val name: String, val slug: String, val llc
     fun costs(entity: Entity) = if (entity == Entity.LLC) llc else corp
 }
 
-data class Overview(val version: Int, val readOn: String, val agentUsd: Double?, val states: List<UsState>)
+data class Overview(val version: Int, val readOn: String, val agentUsd: Double?, val states: List<UsState>) {
+    /** Whole: every state, each naming the official website its fees were read on. An answer that lacks either never replaces the app's own copy. */
+    val usable get() = states.size >= 51 && states.all { it.llc.sources.isNotEmpty() && it.corp.sources.isNotEmpty() }
+}
 
 data class BillLine(val key: String, val label: String, val usd: Double?, val note: String?) {
     val included get() = usd == 0.0 && note.orEmpty().startsWith("Included")
@@ -60,6 +63,9 @@ data class ServiceOffer(
 )
 
 data class StateServices(val code: String, private val boards: Map<String, List<ServiceOffer>>) {
+    /** Whole: every company has its services, and each bill line says what it is, which the app needs to write it in the reader's language. */
+    val usable get() = boards.values.all { it.isNotEmpty() } && boards.values.flatten().all { o -> o.lines.isNotEmpty() && o.lines.all { it.key.isNotEmpty() } }
+
     fun offers(choice: Choice) = boards["${choice.entity.key}/${if (choice.hasSsn) "ssn" else "abroad"}"].orEmpty()
 }
 

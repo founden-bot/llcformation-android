@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/de/ein-ohne-ssn</string>
-    <string name="path_5472" translatable="false">/de/formular-5472</string>
+    <string name="path_ein">/de/ein-ohne-ssn</string>
+    <string name="path_5472">/de/formular-5472</string>
     <bool name="english">false</bool>
 </resources>

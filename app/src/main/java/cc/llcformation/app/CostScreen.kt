@@ -120,7 +120,7 @@ private fun StateCharges(costs: StateCosts, agentUsd: Double?) {
         if (costs.publication) add(stringResource(R.string.foot_newspaper)) else if (!costs.complete) add(stringResource(R.string.foot_incomplete))
         val read = longDate(costs.readOn)
         if (costs.sources.isNotEmpty() && read != null) add(stringResource(R.string.source_line, costs.sources.joinToString(", "), read))
-    }.joinToString("\n")
+    }.joinToString("\n").ifEmpty { null }
     Group(stringResource(R.string.state_charges), foot = foot) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Figure(stringResource(R.string.first_year), costs.yearOne, Modifier.weight(1f))

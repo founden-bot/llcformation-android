@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/zh/meiyou-ssn-shenqing-ein</string>
-    <string name="path_5472" translatable="false">/zh/5472-biao</string>
+    <string name="path_ein">/zh/meiyou-ssn-shenqing-ein</string>
+    <string name="path_5472">/zh/5472-biao</string>
     <bool name="english">false</bool>
 </resources>

@@ -41,9 +41,12 @@ def raise_to_top(words):
     if y > top + 40: sh(f"input swipe {W//2} {y} {W//2} {top} 1600"); time.sleep(1)
 def shot(name):
     os.makedirs(f"{OUT}/{lang}", exist_ok=True); open(f"{OUT}/{lang}/{name}.png", "wb").write(adb("exec-out", "screencap", "-p", raw=True))
+WY = json.load(open(f"{HERE}/../app/src/main/assets/services/WY.json"))["llc"]
 W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+sh("settings put global hide_error_dialogs 1")  # the emulator's own launcher hangs at times
+sh("input keyevent HOME"); time.sleep(4)
 sh("settings put global sysui_demo_allowed 1")
-for c in ("enter", "clock -e hhmm 0900", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e mobile hide", "notifications -e visible false"):
+for c in ("exit", "enter", "clock -e hhmm 0900", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e mobile hide", "notifications -e visible false"):
     sh("am broadcast -a com.android.systemui.demo -e command " + c)
 for lang in LANGS:
     words = json.load(open(f"{HERE}/i18n/{lang}.json"))["strings"]
@@ -52,7 +55,9 @@ for lang in LANGS:
     sh(f"am start -W -n {APP}/.MainActivity"); time.sleep(3)
     wait(words["state_charges"]); shot("1-cost")
     raise_to_top(words["services_title"]); time.sleep(2); shot("2-services")
-    tap("Zenind"); wait(words["first_year_bill"]); time.sleep(1); shot("3-bill")
+    # The phone's clock decides which list it opens on (with a US Social Security number or without), so take whichever row is first.
+    first = next(o["name"] for o in WY["abroad"] + WY["ssn"] if any(n.get("text") == o["name"] and box(n)[1] < H * 0.85 for n in nodes()))
+    tap(first); wait(words["first_year_bill"]); time.sleep(1); shot("3-bill")
     sh("input keyevent BACK"); time.sleep(1)
     tap(words["tab_compare"], last=True); wait(words["lowest_first"]); shot("4-compare")
     tap(words["tab_deadlines"], last=True); tap(words["add_company"])

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/vi/xin-ein-khong-can-ssn</string>
-    <string name="path_5472" translatable="false">/vi/mau-5472</string>
+    <string name="path_ein">/vi/xin-ein-khong-can-ssn</string>
+    <string name="path_5472">/vi/mau-5472</string>
     <bool name="english">false</bool>
 </resources>

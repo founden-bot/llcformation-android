@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/pt/ein-sem-ssn</string>
-    <string name="path_5472" translatable="false">/pt/formulario-5472</string>
+    <string name="path_ein">/pt/ein-sem-ssn</string>
+    <string name="path_5472">/pt/formulario-5472</string>
     <bool name="english">false</bool>
 </resources>

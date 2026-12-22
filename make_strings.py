@@ -23,5 +23,5 @@ for lang, (ein, form) in PAGES.items():
     head = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
     open(os.path.join(folder, "strings.xml"), "w").write(head + rows + "</resources>\n")
     open(os.path.join(folder, "untranslated.xml"), "w").write(
-        head + f'    <string name="path_ein" translatable="false">/{lang}/{ein}</string>\n    <string name="path_5472" translatable="false">/{lang}/{form}</string>\n    <bool name="english">false</bool>\n</resources>\n')
+        head + f'    <string name="path_ein">/{lang}/{ein}</string>\n    <string name="path_5472">/{lang}/{form}</string>\n    <bool name="english">false</bool>\n</resources>\n')
     print(lang, len(words))

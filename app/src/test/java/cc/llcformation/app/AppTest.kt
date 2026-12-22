@@ -31,6 +31,15 @@ class AppTest {
         }
     }
 
+    @Test fun `an answer that lacks something never replaces the app's own copy`() {
+        assertTrue(overview.usable)
+        assertTrue(Feed.services(File(assets, "services/WY.json").readText()).usable)
+        // The site's feed of 22 December 2026, before it named the official websites and the kind of each bill line.
+        assertTrue(!overview.copy(states = overview.states.map { it.copy(llc = it.llc.copy(sources = emptyList())) }).usable)
+        assertTrue(!Feed.services(File(assets, "services/WY.json").readText().replace(Regex("\"key\":\"[^\"]*\","), "")).usable)
+        assertTrue(!overview.copy(states = overview.states.take(50)).usable)
+    }
+
     @Test fun `each state's filing day follows its own rule`() {
         assertEquals(LocalDate.of(2027, 12, 1), due("WY"))
         assertEquals(LocalDate.of(2027, 6, 1), due("DE"))

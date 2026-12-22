@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="path_ein" translatable="false">/ar/ein-bidun-ssn</string>
-    <string name="path_5472" translatable="false">/ar/namudhaj-5472</string>
+    <string name="path_ein">/ar/ein-bidun-ssn</string>
+    <string name="path_5472">/ar/namudhaj-5472</string>
     <bool name="english">false</bool>
 </resources>

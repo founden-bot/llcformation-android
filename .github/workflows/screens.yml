@@ -1,0 +1,61 @@
+# Walks through the built app on an emulator in each language and photographs its screens. Run by hand: it takes the newest build's app.
+name: screens
+on:
+  workflow_dispatch:
+    inputs:
+      languages: { description: 'Languages, in groups separated by |', default: 'en' }
+      api: { description: 'Android API level', default: '35' }
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { groups: '${{ steps.g.outputs.groups }}' }
+    steps:
+      - id: g
+        env: { L: '${{ inputs.languages }}' }
+        run: python3 -c "import json,os;print('groups='+json.dumps([g.strip() for g in os.environ['L'].split('|') if g.strip()]))" >> "$GITHUB_OUTPUT"
+  shoot:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { group: '${{ fromJson(needs.plan.outputs.groups) }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: The newest build
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG=$(gh release list --limit 40 --json tagName --jq '[.[].tagName|select(startswith("build-"))][0]'); echo "$TAG"
+          gh release download "$TAG" -p llcformation.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb install -r llcformation.apk
+            python3 store/screens.py shots ${{ matrix.group }}
+      - name: Frame them for the store
+        env: { GROUP: '${{ matrix.group }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk imagemagick > /dev/null
+          mkdir -p ~/.fonts && curl -sfL 'https://github.com/google/fonts/raw/main/ofl/publicsans/PublicSans%5Bwght%5D.ttf' -o ~/.fonts/PublicSans.ttf && fc-cache -f
+          python3 store/frame.py shots framed $GROUP
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          mkdir -p shots framed; NAME="shots-$(echo "$GROUP" | tr ' ' '_').zip"; zip -qr "$NAME" shots framed
+          gh release create "screens-${{ github.run_number }}" --title "Screens ${{ github.run_number }}" --notes "At ${{ github.sha }}" --prerelease 2>/dev/null || true
+          gh release upload "screens-${{ github.run_number }}" "$NAME" --clobber

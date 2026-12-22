@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="path_ein" translatable="false">/pl/ein-bez-ssn</string>
+    <string name="path_5472" translatable="false">/pl/formularz-5472</string>
+    <bool name="english">false</bool>
+</resources>

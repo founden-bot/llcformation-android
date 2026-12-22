@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="path_ein" translatable="false">/it/ein-senza-ssn</string>
+    <string name="path_5472" translatable="false">/it/modulo-5472</string>
+    <bool name="english">false</bool>
+</resources>

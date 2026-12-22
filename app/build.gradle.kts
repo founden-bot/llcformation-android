@@ -7,7 +7,7 @@ val storeFilePath: String? = System.getenv("UPLOAD_KEYSTORE")
 
 android {
     namespace = "cc.llcformation.app"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
         applicationId = "cc.llcformation.app"

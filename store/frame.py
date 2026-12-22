@@ -4,6 +4,8 @@ import base64, html, json, os, subprocess, sys, tempfile
 SHOTS, OUT, LANGS = sys.argv[1], sys.argv[2], sys.argv[3:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = '"Public Sans","Noto Sans","Noto Naskh Arabic","Noto Nastaliq Urdu","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans CJK SC",sans-serif'
+# A line never ends inside a word: Korean breaks at its spaces, Japanese between phrases.
+BREAK = {"ko": "word-break:keep-all;", "ja": "word-break:auto-phrase;"}
 CJK = {"ja": '"Noto Sans CJK JP"', "ko": '"Noto Sans CJK KR"', "zh": '"Noto Sans CJK SC"', "ur": '"Noto Naskh Arabic"'}
 def draw(page, out, w, h):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f: f.write(page)
@@ -21,10 +23,10 @@ for lang in LANGS:
     for i, (shot, words) in enumerate([("1-cost", s["state_charges"]), ("2-services", s["services_title"]), ("3-bill", s["full_bill"]), ("4-compare", s["every_state"] if lang == "de" else s["every_state"] + ("：" if lang in ("zh", "ja") else ": ") + s["lowest_first"][:1].lower() + s["lowest_first"][1:]), ("5-deadlines", s["never_miss"]), ("7-company", s["after_you_form"])], 1):
         src = f"{SHOTS}/{lang}/{shot}.png"
         if not os.path.exists(src): continue
-        draw(f'''<!doctype html><html lang="{lang}" dir="{way}"><meta charset="utf-8"><style>*{{margin:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#E4E4E7;font-family:{font}}}
+        draw(f'''<!doctype html><html lang="{lang}" dir="{way}"><meta charset="utf-8"><style>*{{margin:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#E4E4E7;font-family:{font};{BREAK.get(lang, "")}}}
 h1{{height:300px;padding:30px 80px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:72px;line-height:1.16;font-weight:700;letter-spacing:{0 if way=="rtl" or lang in ("hi","bn","zh","ja","ko") else -0.02}em;color:#18181B;text-wrap:balance}}
 .p{{width:860px;margin:0 auto;border-radius:56px;border:12px solid #18181B;overflow:hidden;background:#18181B}}.p img{{display:block;width:100%}}</style><h1>{esc(words)}</h1><div class="p"><img src="{data(quiet_bar(src))}"></div></html>''', f"{OUT}/{lang}/{i}.png", 1080, 1920)
-    draw(f'''<!doctype html><html lang="{lang}" dir="{way}"><meta charset="utf-8"><style>*{{margin:0;box-sizing:border-box}}html,body{{width:1024px;height:500px;overflow:hidden;background:#F4F4F5;font-family:{font}}}
+    draw(f'''<!doctype html><html lang="{lang}" dir="{way}"><meta charset="utf-8"><style>*{{margin:0;box-sizing:border-box}}html,body{{width:1024px;height:500px;overflow:hidden;background:#F4F4F5;font-family:{font};{BREAK.get(lang, "")}}}
 body{{display:flex;align-items:center;gap:56px;padding:0 72px}}img{{width:220px;height:220px;border-radius:50px;flex:none}}h1{{font-size:56px;line-height:1.14;font-weight:700;color:#18181B;text-wrap:balance}}p{{margin-top:18px;font-size:27px;line-height:1.4;color:#52525B;text-wrap:pretty}}</style>
 <img src="{data(HERE + "/icon-512.png")}"><div><h1>{esc(d["listing"]["title"])}</h1><p>{esc(d["listing"]["short"])}</p></div></html>''', f"{OUT}/{lang}/feature.png", 1024, 500)
     print(lang, sorted(os.listdir(f"{OUT}/{lang}")), flush=True)

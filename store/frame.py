@@ -14,7 +14,7 @@ for lang in LANGS:
     d = json.load(open(f"{HERE}/i18n/{lang}.json")); s = d["strings"]; esc = html.escape
     way = "rtl" if lang in ("ar", "ur") else "ltr"; font = (CJK[lang] + "," if lang in CJK else "") + FONT
     os.makedirs(f"{OUT}/{lang}", exist_ok=True)
-    for i, (shot, words) in enumerate([("1-cost", s["state_charges"]), ("2-services", s["services_title"]), ("3-bill", s["full_bill"]), ("4-compare", s["every_state"] + ": " + s["lowest_first"][:1].lower() + s["lowest_first"][1:] if lang not in ("de",) else s["every_state"]), ("5-deadlines", s["never_miss"]), ("7-company", s["after_you_form"])], 1):
+    for i, (shot, words) in enumerate([("1-cost", s["state_charges"]), ("2-services", s["services_title"]), ("3-bill", s["full_bill"]), ("4-compare", s["every_state"] if lang == "de" else s["every_state"] + ("：" if lang in ("zh", "ja") else ": ") + s["lowest_first"][:1].lower() + s["lowest_first"][1:]), ("5-deadlines", s["never_miss"]), ("7-company", s["after_you_form"])], 1):
         src = f"{SHOTS}/{lang}/{shot}.png"
         if not os.path.exists(src): continue
         draw(f'''<!doctype html><html lang="{lang}" dir="{way}"><meta charset="utf-8"><style>*{{margin:0;box-sizing:border-box}}html,body{{width:1080px;height:1920px;overflow:hidden;background:#E4E4E7;font-family:{font}}}

@@ -74,13 +74,13 @@
     <string name="not_ranked">Sıralama dışı</string>
     <string name="not_ranked_foot">Bu eyaletlerde bir maliyet burada doğrulanmamış veya gazete tarafından belirleniyor; yani gösterilen tutardan fazlasını ödersiniz.</string>
     <string name="nothing_found">Eşleşen eyalet yok.</string>
-    <string name="never_miss">Hiçbir başvuruyu kaçırmayın</string>
+    <string name="never_miss">Hiçbir son tarihi kaçırmayın</string>
     <string name="never_miss_text">Şirketinizi ekleyin; eyalet başvurusunun ve Form 5472\'nin son gününden bir ay önce, bir hafta önce ve o gün hatırlatma alın.</string>
     <string name="add_company">Şirket ekle</string>
     <string name="next_up">Sıradaki</string>
     <string name="your_companies">Şirketleriniz</string>
     <string name="no_dates">Başvuru tarihi ayarlanmadı.</string>
-    <string name="state_filing">Eyalet başvurusu</string>
+    <string name="state_filing">Eyalet bildirimi</string>
     <string name="form_5472">Form 5472 ve pro forma 1120</string>
     <string name="next_due">Sonraki son tarih</string>
     <string name="filed_it">Bildirimi yaptım</string>

@@ -49,8 +49,16 @@ def scroll_to(words, tries=12):
         sh(f"input swipe {W//2} {int(H*.72)} {W//2} {int(H*.42)} 500"); time.sleep(0.7)
     raise SystemExit(f"{lang}: could not scroll to '{words}'")
 def raise_to_top(words):
-    n = scroll_to(words); y = box(n)[1]; top = int(H * 0.13)
-    if y > top + 40: sh(f"input swipe {W//2} {y} {W//2} {top} 1600"); time.sleep(1)
+    """Brings a heading to just under the app's bar. A quick swipe glides on by a different amount each time, so slow short ones finish the move."""
+    n = scroll_to(words); top = int(H * 0.13)
+    for go in range(7):
+        gap = box(n)[1] - top if n is not None else -80  # not found: it went under the bar
+        if abs(gap) <= 12: return
+        drag = gap + (22 if gap > 0 else -22)  # the first 22 pixels only tell the phone that a drag has begun
+        y = min(max(box(n)[1] if n is not None else top, int(H * .3)), int(H * .8)) if gap < 0 else max(box(n)[1], top + drag)
+        sh(f"input swipe {W//2} {y} {W//2} {y - drag} {1600 if abs(drag) > 200 else 1400}"); time.sleep(1)
+        n = next((x for x in nodes() if x.get("text") == words), None)
+    raise SystemExit(f"{lang}: '{words}' would not stay under the bar")
 def shot(name):
     os.makedirs(f"{OUT}/{lang}", exist_ok=True); open(f"{OUT}/{lang}/{name}.png", "wb").write(adb("exec-out", "screencap", "-p", raw=True))
 WY = json.load(open(f"{HERE}/../app/src/main/assets/services/WY.json"))["llc"]

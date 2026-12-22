@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import java.time.Instant
@@ -215,6 +216,7 @@ fun EditorScreen(model: AppModel, page: Page.Editor) {
                 OutlinedTextField(
                     company.name, { page.company = company.copy(name = it) }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                     singleLine = true, shape = RoundedCornerShape(14.dp), label = { Text(stringResource(R.string.company_name)) },
+                    keyboardOptions = LatinKeys.copy(capitalization = KeyboardCapitalization.Words),
                 )
                 Cell(onClick = { model.pages += Page.PickState(company.state) { change(page.company.copy(state = it)) } }) {
                     Text(stringResource(R.string.state), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)

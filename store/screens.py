@@ -30,6 +30,18 @@ def wait(words, last=False, seconds=25):
     raise SystemExit(f"{lang}: '{words}' is not on the screen: " + " | ".join(filter(None, (n.get("text") for n in nodes())))[:900])
 def tap(words, last=False):
     x0, y0, x1, y1 = box(wait(words, last)); sh(f"input tap {(x0+x1)//2} {(y0+y1)//2}"); time.sleep(1.2)
+def write(text):
+    """Types into the open field. A keyboard that turns Latin letters into another script is switched off for the rest of the walk."""
+    for off in (False, True):
+        if off:
+            sh("input keyevent MOVE_END"); sh("input keyevent " + " ".join(["DEL"] * 24))
+            for i in sh("ime list -s").split(): sh("ime disable " + i)
+            time.sleep(1.5)
+        sh("input text '" + text.replace(" ", "%s") + "'"); time.sleep(1.2)
+        if any(n.get("text") == text for n in nodes()): return
+    shot("missing"); raise SystemExit(f"{lang}: '{text}' could not be typed")
+def close_keyboard():
+    if "mInputShown=true" in sh("dumpsys input_method"): sh("input keyevent BACK"); time.sleep(0.8)
 def scroll_to(words, tries=12):
     for _ in range(tries):
         n = find(words)
@@ -61,8 +73,8 @@ for lang in LANGS:
     sh("input keyevent BACK"); time.sleep(1)
     tap(words["tab_compare"], last=True); wait(words["lowest_first"]); shot("4-compare")
     tap(words["tab_deadlines"], last=True); tap(words["add_company"])
-    tap(words["company_name"]); sh("input text 'Northlight%sLLC'"); sh("input keyevent BACK"); time.sleep(0.8)
-    tap(words["state"]); tap(words["find_state"]); sh("input text 'Dela'"); time.sleep(0.8); tap("Delaware", last=True)
+    tap(words["company_name"]); write("Northlight LLC"); close_keyboard()
+    tap(words["state"]); tap(words["find_state"]); write("Dela"); tap("Delaware", last=True)
     wait("Delaware"); shot("6-editor")
     tap(words["save"]); wait(words["next_up"]); shot("5-deadlines")
     tap("Northlight LLC", last=True); wait(words["after_you_form"]); shot("7-company"); sh("input keyevent BACK"); time.sleep(0.6)

@@ -35,6 +35,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -69,6 +70,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -253,10 +256,13 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, modifier: Modifie
 fun OneLine(text: String, style: TextStyle, modifier: Modifier = Modifier) =
     BasicText(text, modifier, style = style.copy(textAlign = TextAlign.Center), maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp))
 
+/** State names and US company names are written in Latin letters: the keyboard opens on them, whatever language the app is in. */
+val LatinKeys = KeyboardOptions(keyboardType = KeyboardType.Ascii, hintLocales = LocaleList("en-US"))
+
 @Composable
 fun SearchField(text: String, onChange: (String) -> Unit) = OutlinedTextField(
     text, onChange, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(14.dp),
-    placeholder = { Text(stringResource(R.string.find_state)) }, leadingIcon = { Icon(Icons.Outlined.Search, null) },
+    placeholder = { Text(stringResource(R.string.find_state)) }, leadingIcon = { Icon(Icons.Outlined.Search, null) }, keyboardOptions = LatinKeys,
 )
 
 /** A service's own logo on white, or its initials until it is read. */

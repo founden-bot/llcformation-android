@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launcher_name">LLC Cost</string>
+    <string name="tab_cost">Cost</string>
+    <string name="tab_compare">Compare</string>
+    <string name="tab_deadlines">Deadlines</string>
+    <string name="tab_about">About</string>
+
+    <string name="llc">LLC</string>
+    <string name="corp">C corporation</string>
+    <string name="title_llc">%1$s LLC</string>
+    <string name="title_corp">%1$s C corp</string>
+
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="ok">OK</string>
+    <string name="edit">Edit</string>
+    <string name="share">Share</string>
+    <string name="included">Included</string>
+    <string name="not_confirmed">Not confirmed</string>
+    <string name="no_total">No total</string>
+
+    <string name="state">State</string>
+    <string name="choose_state">Choose a state</string>
+    <string name="find_state">Find a state</string>
+    <string name="have_ssn">I have a US Social Security number</string>
+
+    <string name="state_charges">What the state charges</string>
+    <string name="first_year">First year</string>
+    <string name="each_year_after">Each year after</string>
+    <string name="five_years">Five years</string>
+    <string name="agent_if_needed">Registered agent, if you need one</string>
+    <string name="from_a_year">from %1$s a year</string>
+    <string name="not_in_totals_note">Not in the totals</string>
+    <string name="foot_state">A report every two years counts at half in each year.</string>
+    <string name="foot_newspaper">The state also requires a newspaper notice. The newspaper sets its price, so it is not in these totals.</string>
+    <string name="foot_incomplete">A fee here is not confirmed yet, so the total leaves it out.</string>
+    <string name="source_line">Official source: %1$s, read %2$s</string>
+    <string name="when_due">When it is due</string>
+    <string name="state_words_english">These are the state\'s rules, in English.</string>
+
+    <string name="line_before">Filing required before formation</string>
+    <string name="line_formation">State filing fee</string>
+    <string name="line_initial">Filing due after formation</string>
+    <string name="line_report">Annual report</string>
+    <string name="line_report_two">Report every two years</string>
+    <string name="line_tax">Yearly state tax</string>
+
+    <string name="services_title">Services that form it for you</string>
+    <string name="order_best">Best options</string>
+    <string name="order_first">First year</string>
+    <string name="order_after">Yearly after</string>
+    <string name="services_foot">Each total is the state\'s fees plus the service\'s plan, a registered agent and the EIN. Best options lists first what you can start from here.</string>
+    <string name="partner_line">Some of the links are from our partners. We might earn a commission if you click one.</string>
+    <string name="see_bill">See bill</string>
+    <string name="then_yearly">then %1$s a year</string>
+
+    <string name="full_bill">The full bill</string>
+    <string name="first_year_bill">First-year bill</string>
+    <string name="bill_state">State filing fee</string>
+    <string name="bill_state_payment">State filing payment fee</string>
+    <string name="bill_state_yearly">State report and tax, first year</string>
+    <string name="bill_plan">%1$s plan</string>
+    <string name="bill_agent">Registered agent, first year</string>
+    <string name="bill_ein">EIN (US tax ID)</string>
+    <string name="note_ein_fax">Free from the IRS by fax or mail with Form SS-4</string>
+    <string name="note_ein_online">Free from the IRS online</string>
+    <string name="note_ein_included">Included, without an SSN</string>
+    <string name="note_yearly">Billed every year</string>
+    <string name="note_no_price">Price not stated</string>
+    <string name="note_filing_in_plan">Formation filing included in the plan</string>
+    <string name="not_in_totals">Not in the totals</string>
+    <string name="start_with">Start with %1$s</string>
+    <string name="see_plans">See its plans and prices</string>
+    <string name="opens_site">Opens on llcformation.cc</string>
+
+    <string name="every_state">Every state</string>
+    <string name="order_yearly">Each year</string>
+    <string name="compare_foot">What each state itself charges: forming the company, its report and any tax owed whatever you earn.</string>
+    <string name="lowest_first">Lowest first</string>
+    <string name="not_ranked">Not ranked</string>
+    <string name="not_ranked_foot">These states have a cost that is not confirmed here or is set by a newspaper, so you would pay more than the figure shown.</string>
+    <string name="nothing_found">No state matches.</string>
+
+    <string name="never_miss">Never miss a filing</string>
+    <string name="never_miss_text">Add your company and get a reminder a month before, a week before and on the day its state filing and Form 5472 are due.</string>
+    <string name="add_company">Add a company</string>
+    <string name="next_up">Next up</string>
+    <string name="your_companies">Your companies</string>
+    <string name="no_dates">No filing dates set.</string>
+    <string name="state_filing">State filing</string>
+    <string name="form_5472">Form 5472 with pro forma 1120</string>
+    <string name="next_due">Next due</string>
+    <string name="filed_it">I filed it</string>
+    <string name="add_calendar">Add to calendar</string>
+    <string name="cost_each_year">Cost each year</string>
+    <string name="after_you_form">After you form it</string>
+    <string name="step_ein">Get its EIN, the US tax ID</string>
+    <string name="step_ein_text">Free from the IRS with Form SS-4. Without a US Social Security number you apply by fax or mail.</string>
+    <string name="step_bank">Open a business account</string>
+    <string name="step_bank_text">You need the EIN and the state\'s formation papers first.</string>
+    <string name="step_address">Set up a US address</string>
+    <string name="step_address_text">A registered agent receives legal papers. Ordinary mail needs a mailing address of its own.</string>
+    <string name="step_5472">Keep records for Form 5472</string>
+    <string name="step_5472_text">An LLC wholly owned by one foreign person generally files it for a year with payments between the owner and the LLC, the formation costs included.</string>
+    <string name="how_to">How to do it</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="remove_company">Remove this company</string>
+    <string name="remove_question">Remove this company and its reminders?</string>
+    <string name="remove">Remove</string>
+
+    <string name="company_name">Company name</string>
+    <string name="my_company">My company</string>
+    <string name="formed_on">Formed on</string>
+    <string name="foreign_owned">One owner, from outside the US</string>
+    <string name="track_state">Track its state filing</string>
+    <string name="every_two_years">Due every two years</string>
+    <string name="rule_check">The state\'s rule: %1$s. Check the date against it.</string>
+    <string name="rule_unknown">The state\'s rule: %1$s. The day is not confirmed here: check it with the state, then turn this on and set the date.</string>
+    <string name="rule_none">The state\'s rule: %1$s.</string>
+    <string name="remind_me">Remind me</string>
+    <string name="remind_foot">A month before, a week before and on the day. An LLC with one foreign owner also gets April 15, when Form 5472 is due for a calendar year (the next business day when that is a weekend or holiday).</string>
+
+    <string name="channel">Filing reminders</string>
+    <string name="due_30">%1$s: due in 30 days</string>
+    <string name="due_7">%1$s: due in 7 days</string>
+    <string name="due_0">%1$s: due today</string>
+
+    <string name="about_text">What a US LLC or corporation really costs, state by state: forming it, its yearly report and tax, a registered agent, and what each formation service would charge for the same company.</string>
+    <string name="where_from">Where the figures come from</string>
+    <string name="where_from_text">Each state fee is read on the state\'s own website and each service\'s price on the service\'s own page. A fee that is not confirmed says so and is left out of the totals.</string>
+    <string name="last_read">State fees last read</string>
+    <string name="official_sources">Official sources, state by state</string>
+    <string name="how_we_compare">How we compare</string>
+    <string name="good_to_know">Good to know</string>
+    <string name="disclaimer">LLCformation.cc is an independent comparison. It is not a government agency and does not represent one. It is not a law firm, an accountant or a registered agent, and nothing here is legal or tax advice.</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">No account, no ads and no tracking. The companies and dates you save stay on this phone.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="contact">Questions? Write to us</string>
+    <string name="share_text">%1$s: %2$s in the first year and %3$s each year after, in state fees.</string>
+</resources>

@@ -41,6 +41,8 @@
     <string name="line_report">年次報告</string>
     <string name="line_report_two">2年ごとの報告</string>
     <string name="line_tax">毎年の州税</string>
+    <string name="compare_services">設立サービスを比較</string>
+    <string name="at_filing">申請時の支払額</string>
     <string name="services_title">設立を代行するサービス</string>
     <string name="order_best">おすすめ順</string>
     <string name="order_first">初年度</string>

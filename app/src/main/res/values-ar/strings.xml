@@ -41,6 +41,8 @@
     <string name="line_report">التقرير السنوي</string>
     <string name="line_report_two">تقرير كل سنتين</string>
     <string name="line_tax">ضريبة الولاية السنوية</string>
+    <string name="compare_services">قارن بين خدمات التأسيس</string>
+    <string name="at_filing">المبلغ عند التقديم</string>
     <string name="services_title">خدمات تؤسس الشركة نيابة عنك</string>
     <string name="order_best">أفضل الخيارات</string>
     <string name="order_first">السنة الأولى</string>

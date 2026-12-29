@@ -41,6 +41,8 @@
     <string name="line_report">Rapport annuel</string>
     <string name="line_report_two">Rapport tous les deux ans</string>
     <string name="line_tax">Taxe annuelle de l’État</string>
+    <string name="compare_services">Comparer les services</string>
+    <string name="at_filing">À payer au dépôt</string>
     <string name="services_title">Services qui la créent pour vous</string>
     <string name="order_best">Meilleurs choix</string>
     <string name="order_first">Première année</string>

@@ -41,6 +41,8 @@
     <string name="line_report">연례 보고서</string>
     <string name="line_report_two">2년마다 내는 보고서</string>
     <string name="line_tax">매년 내는 주 세금</string>
+    <string name="compare_services">설립 서비스 비교</string>
+    <string name="at_filing">신청 시 결제 금액</string>
     <string name="services_title">설립을 대행하는 서비스</string>
     <string name="order_best">추천순</string>
     <string name="order_first">첫해</string>

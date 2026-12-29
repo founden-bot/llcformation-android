@@ -18,14 +18,24 @@ import kotlinx.coroutines.withContext
 class CostData(private val context: Context) {
     private fun asset(name: String) = context.assets.open(name).bufferedReader().use { it.readText() }
 
-    fun bundledOverview(): Overview = Feed.overview(asset("states.json"))
+    val bundled = Feed.overview(asset("states.json"))
+    private val prices = Prices(File(context.noBackupFilesDir, "prices-" + BuildConfig.VERSION_CODE), bundled)
 
-    suspend fun bundledServices(code: String): StateServices? = withContext(Dispatchers.IO) {
-        runCatching { Feed.services(asset("services/$code.json")) }.getOrNull()
+    suspend fun savedOverview(): Overview? = withContext(Dispatchers.IO) { prices.overview() }
+
+    suspend fun savedServices(state: UsState): StateServices? = withContext(Dispatchers.IO) {
+        prices.services(state) ?: runCatching {
+            Feed.services(asset("services/${state.code}.json")).takeIf { it.matches(state) }
+        }.getOrNull()
     }
 
-    suspend fun freshOverview(): Overview? = fetch(null)?.let { runCatching { Feed.overview(it) }.getOrNull() }
-    suspend fun freshServices(code: String): StateServices? = fetch(code)?.let { runCatching { Feed.services(it) }.getOrNull() }
+    suspend fun freshOverview(): Overview? = withContext(Dispatchers.IO) {
+        fetch(null)?.let { prices.overview(it) }
+    }
+
+    suspend fun freshServices(state: UsState): StateServices? = withContext(Dispatchers.IO) {
+        fetch(state.code)?.let { prices.services(state, it) }
+    }
 
     private suspend fun fetch(state: String?): String? = withContext(Dispatchers.IO) {
         val address = "${Links.SITE}/api/v1/formation-costs" + state?.let { "?state=" + URLEncoder.encode(it, "UTF-8") }.orEmpty()
@@ -36,7 +46,7 @@ class CostData(private val context: Context) {
         val connection = URL(address).openConnection() as HttpURLConnection
         connection.connectTimeout = 15_000
         connection.readTimeout = 20_000
-        connection.setRequestProperty("User-Agent", "LLCformation-Android/1.0 (cc.llcformation.app)")
+        connection.setRequestProperty("User-Agent", "LLCformation-Android/${BuildConfig.VERSION_NAME} (cc.llcformation.app)")
         connection.setRequestProperty("Accept", accept)
         try {
             if (connection.responseCode == 200) connection.inputStream.use { it.readBytes() } else null

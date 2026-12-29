@@ -41,6 +41,8 @@
     <string name="line_report">বার্ষিক রিপোর্ট</string>
     <string name="line_report_two">দুই বছর পরপর রিপোর্ট</string>
     <string name="line_tax">অঙ্গরাজ্যের বার্ষিক কর</string>
+    <string name="compare_services">সেবা তুলনা করুন</string>
+    <string name="at_filing">আবেদনের সময় প্রদেয়</string>
     <string name="services_title">যারা আপনার হয়ে গঠন করে</string>
     <string name="order_best">সেরা বিকল্প</string>
     <string name="order_first">প্রথম বছর</string>

@@ -41,6 +41,8 @@
     <string name="line_report">सालाना रिपोर्ट</string>
     <string name="line_report_two">हर दो साल की रिपोर्ट</string>
     <string name="line_tax">राज्य का सालाना टैक्स</string>
+    <string name="compare_services">सेवाओं की तुलना करें</string>
+    <string name="at_filing">आवेदन के समय देय</string>
     <string name="services_title">आपके लिए कंपनी बनाने वाली सर्विसें</string>
     <string name="order_best">बेहतर विकल्प</string>
     <string name="order_first">पहला साल</string>

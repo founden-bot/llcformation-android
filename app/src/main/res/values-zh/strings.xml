@@ -41,6 +41,8 @@
     <string name="line_report">年度报告</string>
     <string name="line_report_two">两年一次的报告</string>
     <string name="line_tax">每年的州税</string>
+    <string name="compare_services">比较注册服务</string>
+    <string name="at_filing">提交申请时应付</string>
     <string name="services_title">代办注册的服务公司</string>
     <string name="order_best">推荐选项</string>
     <string name="order_first">第一年</string>

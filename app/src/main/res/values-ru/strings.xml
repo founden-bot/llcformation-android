@@ -41,6 +41,8 @@
     <string name="line_report">Годовой отчёт</string>
     <string name="line_report_two">Отчёт раз в два года</string>
     <string name="line_tax">Ежегодный налог штата</string>
+    <string name="compare_services">Сравнить услуги</string>
+    <string name="at_filing">К оплате при подаче</string>
     <string name="services_title">Сервисы, которые всё оформят за вас</string>
     <string name="order_best">Лучшие</string>
     <string name="order_first">1-й год</string>

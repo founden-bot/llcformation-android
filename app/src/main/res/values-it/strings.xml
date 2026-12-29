@@ -41,6 +41,8 @@
     <string name="line_report">Relazione annuale</string>
     <string name="line_report_two">Relazione ogni due anni</string>
     <string name="line_tax">Imposta statale annuale</string>
+    <string name="compare_services">Confronta i servizi</string>
+    <string name="at_filing">Da pagare alla domanda</string>
     <string name="services_title">Servizi che la aprono per te</string>
     <string name="order_best">Migliori opzioni</string>
     <string name="order_first">Primo anno</string>

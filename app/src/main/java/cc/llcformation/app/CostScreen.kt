@@ -29,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 enum class OfferOrder { BEST, FIRST, AFTER }
 
@@ -51,8 +53,9 @@ fun CostScreen(model: AppModel, choice: Choice, onChoice: (Choice) -> Unit, onBa
     val context = LocalContext.current
     var order by rememberSaveable { mutableStateOf(OfferOrder.BEST) }
     val state = model.state(choice.state) ?: return
-    LaunchedEffect(choice.state) { model.loadServices(choice.state) }
-    val offers = model.services[choice.state]?.offers(choice)
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(state) { model.loadServices(state) }
+    val offers = model.board(state)?.offers(choice)
     val shown = remember(offers, order) {
         when (order) {
             OfferOrder.BEST -> offers.orEmpty()
@@ -67,7 +70,7 @@ fun CostScreen(model: AppModel, choice: Choice, onChoice: (Choice) -> Unit, onBa
     Screen(
         title, onBack, list = list,
         actions = {
-            if (costs.complete) IconButton(onClick = { Links.share(context, shareWords, Links.page("/states/${state.slug}", "share")) }) {
+            if (costs.complete) IconButton(onClick = { Links.share(context, shareWords, Links.page("/states/${state.slug}?entity=${choice.entity.key}", "share")) }) {
                 Icon(Icons.Outlined.Share, stringResource(R.string.share))
             }
         },
@@ -83,7 +86,16 @@ fun CostScreen(model: AppModel, choice: Choice, onChoice: (Choice) -> Unit, onBa
                 SwitchRow(stringResource(R.string.have_ssn), choice.hasSsn) { onChoice(choice.copy(hasSsn = it)) }
             }
         }
-        item("state") { StateCharges(costs, model.overview.agentUsd) }
+        item("state") {
+            StateCharges(
+                costs,
+                // The services item follows the chooser, state fees and due date.
+                compare = { scope.launch { list.scrollToItem(3) } },
+                agents = if (choice.entity == Entity.LLC) {
+                    { Links.open(context, Links.page(state.agentsPath(), "agent")) }
+                } else null,
+            )
+        }
         item("due") {
             Group(stringResource(R.string.when_due), foot = if (booleanResource(R.bool.english)) null else stringResource(R.string.state_words_english)) { Words(costs.due) }
         }
@@ -96,10 +108,12 @@ fun CostScreen(model: AppModel, choice: Choice, onChoice: (Choice) -> Unit, onBa
                 ) { order = it }
                 Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLowest) {
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        if (offers == null) Box(Modifier.fillMaxWidth().padding(28.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                        if (offers == null) {
+                            if (model.loaded(state)) OpenComparison(state, choice) else PriceLoading()
+                        }
                         shown.forEachIndexed { i, offer ->
                             if (i > 0) Line()
-                            OfferRow(model, offer) { model.pages += Page.Bill(offer, state, choice.entity) }
+                            OfferRow(model, offer) { model.pages += Page.Bill(offer.slug, choice) }
                         }
                     }
                 }
@@ -114,7 +128,7 @@ fun CostScreen(model: AppModel, choice: Choice, onChoice: (Choice) -> Unit, onBa
 
 /** What the state itself charges: the totals, each line, and the official page it was read on. */
 @Composable
-private fun StateCharges(costs: StateCosts, agentUsd: Double?) {
+private fun StateCharges(costs: StateCosts, compare: () -> Unit, agents: (() -> Unit)?) {
     val foot = buildList {
         if (costs.everyTwoYears) add(stringResource(R.string.foot_state))
         if (costs.publication) add(stringResource(R.string.foot_newspaper)) else if (!costs.complete) add(stringResource(R.string.foot_incomplete))
@@ -127,7 +141,12 @@ private fun StateCharges(costs: StateCosts, agentUsd: Double?) {
             Figure(stringResource(R.string.each_year_after), costs.yearly, Modifier.weight(1f))
             Figure(stringResource(R.string.five_years), costs.fiveYears, Modifier.weight(1f))
         }
-        Line()
+        Button(
+            onClick = compare, shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).heightIn(min = 48.dp),
+        ) {
+            OneLine(stringResource(R.string.compare_services), MaterialTheme.typography.titleMedium.copy(color = LocalContentColor.current))
+        }
         costs.lines.forEach { line ->
             val note = listOfNotNull(
                 line.label.takeIf { !plainLabel(line) },
@@ -136,7 +155,14 @@ private fun StateCharges(costs: StateCosts, agentUsd: Double?) {
             ).joinToString("\n").ifEmpty { null }
             Amount(lineName(line), usd(line.usd), note)
         }
-        if (agentUsd != null) Amount(stringResource(R.string.agent_if_needed), stringResource(R.string.from_a_year, dollars(agentUsd)), quietValue = true)
+        if (agents != null) {
+            Line()
+            Cell(onClick = agents) {
+                Text(stringResource(R.string.agent_if_needed), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.tab_compare), style = MaterialTheme.typography.labelLarge)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = quiet)
+            }
+        }
     }
 }
 
@@ -182,16 +208,43 @@ private fun OfferRow(model: AppModel, offer: ServiceOffer, onClick: () -> Unit) 
     Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = quiet)
 }
 
+@Composable
+private fun PriceLoading() {
+    Box(Modifier.fillMaxWidth().padding(28.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+}
+
+@Composable
+private fun OpenComparison(state: UsState, choice: Choice) {
+    val context = LocalContext.current
+    Cell(onClick = { Links.open(context, Links.page(state.comparisonPath(choice), "compare")) }) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.compare_services), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.opens_site), style = MaterialTheme.typography.bodySmall, color = quiet)
+        }
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = quiet)
+    }
+}
+
 /** One service's whole first-year bill for the chosen company. */
 @Composable
 fun BillScreen(model: AppModel, page: Page.Bill) {
     val context = LocalContext.current
-    val offer = page.offer
+    val choice = page.choice
+    val state = model.state(choice.state) ?: return
+    LaunchedEffect(state) { model.loadServices(state) }
+    val offer = model.board(state)?.offers(choice)?.firstOrNull { it.slug == page.slug }
+    if (offer == null) {
+        Screen(companyTitle(state.name, choice.entity), onBack = model::back) {
+            item { Group { if (model.loaded(state)) OpenComparison(state, choice) else PriceLoading() } }
+        }
+        return
+    }
     Screen(
         stringResource(R.string.full_bill), onBack = model::back,
         bottom = {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLowest, shadowElevation = 6.dp) {
                 Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (offer.start) offer.atFiling?.let { Amount(stringResource(R.string.at_filing), dollars(it), strong = true) }
                     Button(
                         onClick = { Links.open(context, Links.page(offer.path, if (offer.start) "start" else "bill")) },
                         shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -212,13 +265,16 @@ fun BillScreen(model: AppModel, page: Page.Bill) {
                     ServiceLogo(model, offer, 56.dp)
                     Column(Modifier.weight(1f)) {
                         Text(offer.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                        Text(listOfNotNull(companyTitle(page.state.name, page.entity), offer.plan).joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                        Text(listOfNotNull(companyTitle(state.name, choice.entity), offer.plan).joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = quiet)
                     }
                 }
             }
         }
         item {
-            Group(stringResource(R.string.first_year_bill)) {
+            Group(
+                stringResource(R.string.first_year_bill),
+                foot = if (state.costs(choice.entity).publication) stringResource(R.string.foot_newspaper) else null,
+            ) {
                 offer.lines.forEach { line ->
                     Amount(billName(line, offer), if (line.included) stringResource(R.string.included) else usd(line.usd), billNote(line))
                 }

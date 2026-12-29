@@ -41,6 +41,8 @@
     <string name="line_report">Yıllık rapor</string>
     <string name="line_report_two">İki yılda bir rapor</string>
     <string name="line_tax">Yıllık eyalet vergisi</string>
+    <string name="compare_services">Hizmetleri karşılaştır</string>
+    <string name="at_filing">Başvuruda ödenecek tutar</string>
     <string name="services_title">Sizin adınıza kuran hizmetler</string>
     <string name="order_best">En iyiler</string>
     <string name="order_first">İlk yıl</string>

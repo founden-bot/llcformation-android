@@ -41,6 +41,8 @@
     <string name="line_report">Jaarverslag</string>
     <string name="line_report_two">Verslag om de twee jaar</string>
     <string name="line_tax">Jaarlijkse staatsbelasting</string>
+    <string name="compare_services">Diensten vergelijken</string>
+    <string name="at_filing">Te betalen bij aanvraag</string>
     <string name="services_title">Diensten die voor je oprichten</string>
     <string name="order_best">Beste opties</string>
     <string name="order_first">Eerste jaar</string>

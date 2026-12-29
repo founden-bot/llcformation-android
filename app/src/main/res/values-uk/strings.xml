@@ -41,6 +41,8 @@
     <string name="line_report">Річний звіт</string>
     <string name="line_report_two">Звіт раз на два роки</string>
     <string name="line_tax">Щорічний податок штату</string>
+    <string name="compare_services">Порівняти послуги</string>
+    <string name="at_filing">До сплати під час подання</string>
     <string name="services_title">Сервіси, які все оформлять за вас</string>
     <string name="order_best">Найкращі</string>
     <string name="order_first">1-й рік</string>

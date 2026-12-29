@@ -41,6 +41,8 @@
     <string name="line_report">Informe anual</string>
     <string name="line_report_two">Informe cada dos años</string>
     <string name="line_tax">Impuesto estatal anual</string>
+    <string name="compare_services">Comparar servicios</string>
+    <string name="at_filing">Al presentar la solicitud</string>
     <string name="services_title">Servicios que la crean por ti</string>
     <string name="order_best">Mejores opciones</string>
     <string name="order_first">Primer año</string>

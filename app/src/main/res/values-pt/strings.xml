@@ -41,6 +41,8 @@
     <string name="line_report">Relatório anual</string>
     <string name="line_report_two">Relatório a cada dois anos</string>
     <string name="line_tax">Imposto estadual anual</string>
+    <string name="compare_services">Comparar serviços</string>
+    <string name="at_filing">A pagar no pedido</string>
     <string name="services_title">Serviços que abrem a empresa para você</string>
     <string name="order_best">Melhores opções</string>
     <string name="order_first">Primeiro ano</string>

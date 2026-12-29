@@ -74,10 +74,11 @@ for lang in LANGS:
     sh(f"cmd locale set-app-locales {APP} --locales {lang}")
     sh(f"am start -W -n {APP}/.MainActivity"); time.sleep(3)
     wait(words["state_charges"]); shot("1-cost")
-    raise_to_top(words["services_title"]); time.sleep(2); shot("2-services")
+    tap(words["compare_services"]); wait(words["services_title"]); shot("2-services")
     # The phone's clock decides which list it opens on (with a US Social Security number or without), so take whichever row is first.
-    first = next(o["name"] for o in WY["abroad"] + WY["ssn"] if any(n.get("text") == o["name"] and box(n)[1] < H * 0.85 for n in nodes()))
-    tap(first); wait(words["first_year_bill"]); time.sleep(1); shot("3-bill")
+    visible = {n.get("text") for n in nodes() if box(n)[1] < H * 0.85}
+    first = next(o["name"] for o in WY["abroad"] + WY["ssn"] if o["name"] in visible and o["start"])
+    tap(first); wait(words["first_year_bill"]); wait(words["at_filing"]); shot("3-bill")
     sh("input keyevent BACK"); time.sleep(1)
     tap(words["tab_compare"], last=True); wait(words["lowest_first"]); shot("4-compare")
     tap(words["tab_deadlines"], last=True); tap(words["add_company"])

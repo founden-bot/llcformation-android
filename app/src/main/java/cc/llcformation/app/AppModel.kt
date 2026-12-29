@@ -19,7 +19,7 @@ enum class Tab { COST, COMPARE, DEADLINES, ABOUT }
 sealed interface Page {
     class PickState(val selected: String, val onPick: (String) -> Unit) : Page
     class StateCost(first: Choice) : Page { var choice by mutableStateOf(first) }
-    class Bill(val offer: ServiceOffer, val state: UsState, val entity: Entity) : Page
+    class Bill(val slug: String, val choice: Choice) : Page
     class Company(val id: String) : Page
     class Editor(first: SavedCompany, val isNew: Boolean) : Page { var company by mutableStateOf(first) }
     data object Sources : Page
@@ -28,11 +28,11 @@ sealed interface Page {
 class AppModel(app: Application) : AndroidViewModel(app) {
     private val data = CostData(app)
     private val prefs = app.getSharedPreferences("app", Context.MODE_PRIVATE)
-    private val refreshed = mutableSetOf<String>()
+    private val refreshed = mutableSetOf<UsState>()
 
-    var overview by mutableStateOf(data.bundledOverview())
+    var overview by mutableStateOf(data.bundled)
         private set
-    val services = mutableStateMapOf<String, StateServices>()
+    private val services = mutableStateMapOf<UsState, StateServices?>()
     var companies by mutableStateOf(CompanyFile.read(app))
         private set
     var choice by mutableStateOf(savedChoice())
@@ -52,7 +52,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            data.freshOverview()?.takeIf { it.version == overview.version && it.usable }?.let { overview = it }
+            data.savedOverview()?.let { overview = it }
+            data.freshOverview()?.takeIf { it.readOn >= overview.readOn }?.let { overview = it }
         }
         Reminders.look(app)
     }
@@ -64,12 +65,19 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         prefs.edit().putString("state", next.state).putString("entity", next.entity.key).putBoolean("ssn", next.hasSsn).apply()
     }
 
-    suspend fun loadServices(code: String) {
-        if (services[code] == null) data.bundledServices(code)?.let { services[code] = it }
-        if (code in refreshed) return
-        data.freshServices(code)?.takeIf { it.usable }?.let {
-            services[code] = it
-            refreshed += code
+    // A changed state bill invalidates just its own offers. Late responses are never shown for another choice.
+    fun board(state: UsState) = services[state]
+    fun loaded(state: UsState) = state in services
+
+    suspend fun loadServices(state: UsState) {
+        if (state in refreshed) return
+        if (services[state] == null) data.savedServices(state)?.let { services[state] = it }
+        val fresh = data.freshServices(state)
+        if (fresh != null) {
+            services[state] = fresh
+            refreshed += state
+        } else if (state !in services) {
+            services[state] = null
         }
     }
 

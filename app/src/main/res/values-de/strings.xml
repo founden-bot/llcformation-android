@@ -41,6 +41,8 @@
     <string name="line_report">Jahresbericht</string>
     <string name="line_report_two">Bericht alle zwei Jahre</string>
     <string name="line_tax">Jährliche Staatssteuer</string>
+    <string name="compare_services">Anbieter vergleichen</string>
+    <string name="at_filing">Bei Antragstellung fällig</string>
     <string name="services_title">Services, die für Sie gründen</string>
     <string name="order_best">Beste Optionen</string>
     <string name="order_first">Erstes Jahr</string>

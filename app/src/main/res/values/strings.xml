@@ -47,6 +47,8 @@
     <string name="line_report_two">Report every two years</string>
     <string name="line_tax">Yearly state tax</string>
 
+    <string name="compare_services">Compare services</string>
+    <string name="at_filing">Due at filing</string>
     <string name="services_title">Services that form it for you</string>
     <string name="order_best">Best options</string>
     <string name="order_first">First year</string>

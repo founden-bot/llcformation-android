@@ -41,6 +41,8 @@
     <string name="line_report">Laporan tahunan</string>
     <string name="line_report_two">Laporan dua tahunan</string>
     <string name="line_tax">Pajak tahunan negara bagian</string>
+    <string name="compare_services">Bandingkan layanan</string>
+    <string name="at_filing">Dibayar saat pengajuan</string>
     <string name="services_title">Jasa yang mendirikannya untuk Anda</string>
     <string name="order_best">Pilihan terbaik</string>
     <string name="order_first">Tahun pertama</string>

@@ -41,6 +41,8 @@
     <string name="line_report">Raport roczny</string>
     <string name="line_report_two">Raport co dwa lata</string>
     <string name="line_tax">Roczny podatek stanowy</string>
+    <string name="compare_services">Porównaj usługi</string>
+    <string name="at_filing">Płatne przy składaniu wniosku</string>
     <string name="services_title">Firmy, które założą ją za Ciebie</string>
     <string name="order_best">Najlepsze opcje</string>
     <string name="order_first">Pierwszy rok</string>

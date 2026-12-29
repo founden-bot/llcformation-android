@@ -14,7 +14,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("BUILD_NUMBER") ?: "1").toInt()
-        versionName = "1.0"
+        versionName = "1.1"
     }
     androidResources { generateLocaleConfig = true }
     // Every language is kept in the bundle's base, so the language chosen inside Android's settings works offline.
@@ -41,7 +41,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     lint {
         // A missing translation falls back to English on purpose; everything else a release build checks still stops it.
         disable += setOf("MissingTranslation")

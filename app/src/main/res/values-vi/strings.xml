@@ -41,6 +41,8 @@
     <string name="line_report">Báo cáo thường niên</string>
     <string name="line_report_two">Báo cáo hai năm một lần</string>
     <string name="line_tax">Thuế bang hằng năm</string>
+    <string name="compare_services">So sánh dịch vụ</string>
+    <string name="at_filing">Trả khi nộp hồ sơ</string>
     <string name="services_title">Dịch vụ thành lập thay bạn</string>
     <string name="order_best">Nên chọn</string>
     <string name="order_first">Năm đầu</string>

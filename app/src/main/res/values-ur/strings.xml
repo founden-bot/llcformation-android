@@ -41,6 +41,8 @@
     <string name="line_report">سالانہ رپورٹ</string>
     <string name="line_report_two">ہر دو سال کی رپورٹ</string>
     <string name="line_tax">سالانہ ریاستی ٹیکس</string>
+    <string name="compare_services">خدمات کا موازنہ کریں</string>
+    <string name="at_filing">درخواست کے وقت واجب الادا</string>
     <string name="services_title">آپ کے لیے کمپنی بنانے والی سروسز</string>
     <string name="order_best">بہترین آپشنز</string>
     <string name="order_first">پہلا سال</string>
